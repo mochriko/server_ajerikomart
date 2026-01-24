@@ -18,20 +18,26 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('barang_in', function (Blueprint $table) {
+        Schema::create('penerimaan', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('barang_id')->index();
             $table->foreign('barang_id')->references('id')->on('barang')->onDelete('cascade');
+            $table->string('supplier');
+            $table->unsignedBigInteger('penerima_id')->index();
+            $table->foreign('penerima_id')->references('id')->on('staff')->onDelete('cascade');
             $table->timestamp('tgl_masuk')->useCurrent();
             $table->integer('qty');
             $table->timestamps();
         });
 
-        Schema::create('barang_out', function (Blueprint $table) {
+        Schema::create('pengiriman', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('barang_id')->index();
             $table->foreign('barang_id')->references('id')->on('barang')->onDelete('cascade');
             $table->timestamp('tgl_keluar')->useCurrent();
+            $table->string('tujuan');
+            $table->unsignedBigInteger('pengirim_id')->index();
+            $table->foreign('pengirim_id')->references('id')->on('staff')->onDelete('cascade');
             $table->integer('qty');
             $table->timestamps();
         });
